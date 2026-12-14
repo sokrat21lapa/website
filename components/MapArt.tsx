@@ -1,20 +1,24 @@
-/** Decorative map illustration for the featured project. */
+import Image from "next/image";
+import kaktuMap from "@/public/kaktu-map.png";
+
+/** Screenshot of KaKtu's map search for the featured project. */
 export function MapArt() {
   return (
-    <div aria-hidden className="relative min-h-[420px] border-t border-line bg-[#0e1115] md:border-t-0 md:border-l">
-      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
-        <g stroke="#1f252d" fill="none">
-          <path d="M0 80C120 60 200 140 320 110S520 40 600 90M0 200C140 170 260 260 380 220S540 160 600 200M0 320C160 300 240 380 360 340S520 280 600 320" />
-          <path d="M90 0C80 120 140 220 110 420M260 0C280 140 220 260 250 420M430 0C410 100 470 240 440 420" />
-        </g>
-        <path d="M-10 260C120 240 220 150 340 170S520 260 620 230" stroke="#2a3038" strokeWidth="10" strokeLinecap="round" fill="none" />
-        <g fill="#9ee6b8">
-          <circle cx="180" cy="150" r="6" /><circle cx="340" cy="250" r="6" /><circle cx="470" cy="120" r="6" /><circle cx="260" cy="330" r="6" />
-        </g>
-        <g fill="none" stroke="#9ee6b8" strokeOpacity=".35">
-          <circle cx="340" cy="250" r="22" /><circle cx="340" cy="250" r="44" />
-        </g>
-      </svg>
+    <div className="group relative min-h-[420px] overflow-hidden border-t border-line bg-surface md:border-t-0 md:border-l">
+      <Image
+        src={kaktuMap}
+        alt="KaKtu map view with clustered property listings and price markers"
+        fill
+        placeholder="blur"
+        sizes="(min-width: 768px) 50vw, 100vw"
+        className="object-cover brightness-90 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+      {/* Blend the screenshot into the card: fade toward the text side, soften the outer edges. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface via-transparent via-25% to-transparent md:bg-gradient-to-r"
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_24px_var(--color-surface)]" />
     </div>
   );
 }

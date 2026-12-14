@@ -11,7 +11,7 @@ export function Experience() {
             <h3 className="mt-2.5 mb-1 text-[28px]">{j.company}</h3>
             <p className="text-[15px] text-accent">{j.role}</p>
           </header>
-          <ul className="grid gap-3.5 text-[#c4cad1] md:col-span-2">
+          <ul className="grid gap-3.5 text-body md:col-span-2">
             {j.points.map((pt) => (
               <li key={pt} className="flex gap-3.5">
                 <span aria-hidden className="text-line-strong">—</span>

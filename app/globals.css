@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0b0d10;
-  --color-surface: #111419;
-  --color-chip: #1a1f26;
-  --color-line: #1c2026;
-  --color-line-strong: #2a3038;
-  --color-fg: #e9ecef;
-  --color-muted: #a3abb5;
-  --color-subtle: #7d8692;
-  --color-accent: #9ee6b8;
+  /* Deep ink navy, warm ivory type, apricot accent */
+  --color-bg: #11151e;
+  --color-surface: #181d29;
+  --color-chip: #222837;
+  --color-line: #252b3a;
+  --color-line-strong: #353d50;
+  --color-fg: #f5eee5;
+  --color-body: #d6cfc6;
+  --color-muted: #bab3aa;
+  --color-subtle: #948e87;
+  --color-accent: #f2b48c;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
@@ -19,7 +21,16 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-bg text-fg font-sans antialiased; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    /* Soft warm and cool glows so the page isn't a flat dark field */
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(242 180 140 / 0.10), transparent 60%),
+      radial-gradient(50rem 36rem at 95% 5%, rgb(139 125 216 / 0.10), transparent 60%),
+      radial-gradient(70rem 50rem at 50% 110%, rgb(242 180 140 / 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection { @apply bg-accent text-bg; }
   h1, h2, h3 { @apply font-display font-medium tracking-tight; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
 }

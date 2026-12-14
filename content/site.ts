@@ -32,12 +32,11 @@ export const featured = {
 
 // TODO: fill in the [placeholders].
 export const projects = [
-  { name: "EuroTrader", domain: "Trading", description: "[What the platform does and your role in it.]", tech: "[Stack]" },
-  { name: "PlexyTrade", domain: "Trading", description: "[What the platform does and your role in it.]", tech: "[Stack]" },
-  { name: "TradeSmart", domain: "Trading", description: "[What the platform does and your role in it.]", tech: "[Stack]" },
+  { name: "PlexyTrade", domain: "Trading", description: "[What the platform does and your role in it.]", tech: "Vue.js" },
+  { name: "TradeSmart", domain: "Trading", description: "[What the platform does and your role in it.]", tech: "Vue.js" },
   { name: "Vivere", domain: "Events", description: "Event ticketing with responsive interfaces and secure payment flows that lifted checkout completion.", tech: "Angular" },
   { name: "DigiDoc", domain: "Healthcare", description: "Medical appointments with real-time scheduling and patient data management, plus a CRM for staff.", tech: "React Native · Angular" },
-  { name: "WTM", domain: "Events", description: "A scalable event planning mobile app serving 500+ daily active users, built for stability and smooth flows.", tech: "[Stack]" },
+  { name: "WTM", domain: "Events", description: "A scalable event planning mobile app serving 500+ daily active users, built for stability and smooth flows.", tech: "React Native" },
 ];
 
 export const principles = [

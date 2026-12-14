@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -9,6 +9,8 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "ital
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 const title = `${site.name} — ${site.role}`;
+
+export const viewport: Viewport = { themeColor: "#11151e" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
