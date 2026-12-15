@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { featured, projects } from "@/content/site";
 import { Section } from "./Section";
 import { MapArt } from "./MapArt";
@@ -35,11 +36,30 @@ export function Work() {
 
       <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
-          <li key={p.name} className="card flex min-h-56 flex-col gap-3.5 p-8">
-            <p className="label">{p.domain}</p>
-            <h3 className="text-[26px]">{p.name}</h3>
-            <p className="text-[15px] text-muted">{p.description}</p>
-            <p className="mt-auto font-mono text-xs text-accent">{p.tech}</p>
+          <li key={p.name} className="card group flex min-h-56 flex-col overflow-hidden">
+            {p.image && (
+              <div className="relative isolate aspect-video overflow-hidden">
+                <Image
+                  src={p.image.src}
+                  alt={p.image.alt}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className={`object-cover transition duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-90 group-hover:saturate-100 ${p.image.light ? "brightness-[0.8] saturate-[0.55]" : "brightness-90 saturate-[0.65]"}`}
+                />
+                {/* Navy tint pulls every screenshot into the site palette; hovering the card brings the colour back. */}
+                <div aria-hidden className={`pointer-events-none absolute inset-0 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0 ${p.image.light ? "bg-tint-strong" : "bg-tint"}`} />
+                {/* Fade the edges into the card, like the featured map. */}
+                <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface to-transparent to-50%" />
+                <div aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_14px_var(--color-surface)]" />
+              </div>
+            )}
+            <div className="flex flex-1 flex-col gap-3.5 p-8">
+              <p className="label">{p.domain}</p>
+              <h3 className="text-[26px]">{p.name}</h3>
+              <p className="text-[15px] text-muted">{p.description}</p>
+              <p className="mt-auto font-mono text-xs text-accent">{p.tech}</p>
+            </div>
           </li>
         ))}
       </ul>

@@ -17,6 +17,7 @@ export function Hero() {
         </p>
         <div className="flex flex-wrap gap-3 text-[15px] font-medium">
           <a href="#work" className="rounded-full bg-fg px-6 py-3.5 text-bg hover:bg-accent">See selected work</a>
+          <a href={site.cv} download="Sokrat-Lapa-CV.pdf" className="rounded-full border border-line-strong px-6 py-3.5 hover:border-fg">Download CV</a>
           <a href="#contact" className="rounded-full border border-line-strong px-6 py-3.5 hover:border-fg">Contact</a>
         </div>
       </div>

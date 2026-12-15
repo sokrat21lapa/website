@@ -1,3 +1,10 @@
+import type { StaticImageData } from "next/image";
+import plexytrade from "@/public/plexytrade.png";
+import tradesmart from "@/public/tradesmart.png";
+import vivere from "@/public/vivere.png";
+import wtm from "@/public/wtm.png";
+import digidoc from "@/public/digidoc.png";
+
 // All site copy lives here. Edit this file to update the website.
 
 export const site = {
@@ -6,6 +13,10 @@ export const site = {
   location: "Albania · Greece",
   email: "lapa.sokrat@hotmail.com",
   phone: "+355 67 58 85 088",
+  linkedin: "https://www.linkedin.com/in/sokrat-lapa-3327a711b",
+  github: "https://github.com/sokrat21lapa",
+  /** File in /public. Replace the PDF there to update the CV. */
+  cv: "/sokrat-lapa-cv.pdf",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Senior Front-End Engineer with 7+ years building fast, scalable web and mobile products in React, Next.js, Angular, Vue and React Native.",
@@ -30,13 +41,26 @@ export const featured = {
   tech: ["Mapbox GL", "Google Maps"],
 };
 
-// TODO: fill in the [placeholders].
-export const projects = [
-  { name: "PlexyTrade", domain: "Trading", description: "[What the platform does and your role in it.]", tech: "Vue.js" },
-  { name: "TradeSmart", domain: "Trading", description: "[What the platform does and your role in it.]", tech: "Vue.js" },
-  { name: "Vivere", domain: "Events", description: "Event ticketing with responsive interfaces and secure payment flows that lifted checkout completion.", tech: "Angular" },
-  { name: "DigiDoc", domain: "Healthcare", description: "Medical appointments with real-time scheduling and patient data management, plus a CRM for staff.", tech: "React Native · Angular" },
-  { name: "WTM", domain: "Events", description: "A scalable event planning mobile app serving 500+ daily active users, built for stability and smooth flows.", tech: "React Native" },
+type Project = {
+  name: string;
+  domain: string;
+  description: string;
+  tech: string;
+  /** Optional 16:9 thumbnail shown at the top of the card. */
+  image?: {
+    src: StaticImageData;
+    alt: string;
+    /** Set for mostly white screenshots so they get a stronger navy tint. */
+    light?: boolean;
+  };
+};
+
+export const projects: Project[] = [
+  { name: "PlexyTrade", domain: "Trading", description: "A trading platform where I develop and maintain the website, client portal and back office.", tech: "Vue.js", image: { src: plexytrade, light: true, alt: "PlexyTrade homepage with market prices and a performance chart" } },
+  { name: "TradeSmart", domain: "Trading", description: "An online trading platform. I build and maintain its public website, client portal and back office.", tech: "Vue.js", image: { src: tradesmart, alt: "TradeSmart homepage with its headline over a view of Earth at night" } },
+  { name: "Vivere", domain: "Events", description: "Event ticketing with responsive interfaces and secure payment flows that lifted checkout completion.", tech: "Angular", image: { src: vivere, light: true, alt: "Vivere homepage with a featured comedy show and upcoming events" } },
+  { name: "DigiDoc", domain: "Healthcare", description: "An online hospital: patients keep their full medical history and video-call doctors in the mobile app, while a CRM handles patients, doctors and sales.", tech: "React Native · Angular", image: { src: digidoc, light: true, alt: "Illustration of the DigiDoc CRM dashboard and a doctor video call in the mobile app" } },
+  { name: "WTM", domain: "Events", description: "A scalable event planning mobile app that served 500+ daily active users, built for stability and smooth flows.", tech: "React Native", image: { src: wtm, alt: "WTM logo over a collage of its community event posters" } },
 ];
 
 export const principles = [
@@ -71,11 +95,80 @@ export const jobs = [
   },
 ];
 
-export const stack = [
-  { group: "Frameworks", items: ["React", "Next.js", "Angular", "Vue.js", "React Native", "Node.js"] },
-  { group: "Languages & state", items: ["TypeScript", "JavaScript", "Redux Toolkit", "NgRx", "Pinia", "Vuex", "Context API"] },
-  { group: "UI & styling", items: ["Tailwind", "Sass", "Material UI", "Angular Material", "Vuetify", "Storybook"] },
-  { group: "Tooling & quality", items: ["Vite", "Jest", "React Hook Form", "FormKit", "Axios", "Git", "Jira"] },
+export const dailyDrivers = ["React", "Next.js", "TypeScript", "Angular", "Vue"];
+
+export type Ecosystem = "react" | "angular" | "vue";
+
+/** `eco` sets the dot colour; leave it out for framework-agnostic tools. */
+export const stack: { group: string; items: { name: string; eco?: Ecosystem }[] }[] = [
+  {
+    group: "Frameworks",
+    items: [
+      { name: "React", eco: "react" },
+      { name: "Next.js", eco: "react" },
+      { name: "Angular", eco: "angular" },
+      { name: "Vue", eco: "vue" },
+      { name: "React Native", eco: "react" },
+      { name: "Node.js" },
+    ],
+  },
+  {
+    group: "Languages & core",
+    items: [
+      { name: "TypeScript" },
+      { name: "JavaScript" },
+      { name: "HTML" },
+      { name: "CSS" },
+      { name: "React Hooks", eco: "react" },
+      { name: "Composition API", eco: "vue" },
+    ],
+  },
+  {
+    group: "State & data",
+    items: [
+      { name: "Redux Toolkit", eco: "react" },
+      { name: "Context API", eco: "react" },
+      { name: "NgRx", eco: "angular" },
+      { name: "RxJS", eco: "angular" },
+      { name: "Pinia", eco: "vue" },
+      { name: "Vuex", eco: "vue" },
+      { name: "Axios" },
+    ],
+  },
+  {
+    group: "Routing & maps",
+    items: [
+      { name: "React Router", eco: "react" },
+      { name: "React Navigation", eco: "react" },
+      { name: "Angular Router", eco: "angular" },
+      { name: "Vue Router", eco: "vue" },
+      { name: "Mapbox GL" },
+      { name: "Google Maps" },
+    ],
+  },
+  {
+    group: "UI & styling",
+    items: [
+      { name: "Tailwind" },
+      { name: "Sass" },
+      { name: "MUI", eco: "react" },
+      { name: "Angular Material", eco: "angular" },
+      { name: "Vuetify", eco: "vue" },
+      { name: "Storybook" },
+    ],
+  },
+  {
+    group: "Build, test & forms",
+    items: [
+      { name: "Vite" },
+      { name: "Jest" },
+      { name: "React Hook Form", eco: "react" },
+      { name: "Reactive Forms", eco: "angular" },
+      { name: "FormKit", eco: "vue" },
+      { name: "Git" },
+      { name: "Jira" },
+    ],
+  },
 ];
 
 export const education = {

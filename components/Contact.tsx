@@ -1,9 +1,14 @@
 import { site } from "@/content/site";
 
-const channels = [
+type Channel = { label: string; value: string; href?: string; external?: boolean; download?: string };
+
+const channels: Channel[] = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
   { label: "Based in", value: site.location },
+  { label: "LinkedIn", value: "Sokrat Lapa ↗", href: site.linkedin, external: true },
+  { label: "GitHub", value: "sokrat21lapa ↗", href: site.github, external: true },
+  { label: "CV", value: "Download PDF ↓", href: site.cv, download: "Sokrat-Lapa-CV.pdf" },
 ];
 
 export function Contact() {
@@ -25,7 +30,18 @@ export function Contact() {
             const box = "block rounded-[20px] border border-line-strong p-7";
             return (
               <li key={c.label}>
-                {c.href ? <a href={c.href} className={`${box} hover:border-accent`}>{body}</a> : <div className={box}>{body}</div>}
+                {c.href ? (
+                  <a
+                    href={c.href}
+                    download={c.download}
+                    {...(c.external && { target: "_blank", rel: "noopener noreferrer" })}
+                    className={`${box} hover:border-accent`}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className={box}>{body}</div>
+                )}
               </li>
             );
           })}

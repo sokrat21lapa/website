@@ -13,6 +13,15 @@
   --color-subtle: #948e87;
   --color-accent: #f2b48c;
 
+  /* Multiplied over project thumbnails; strong is for mostly white screenshots */
+  --color-tint: #b4bbd6;
+  --color-tint-strong: #767f9f;
+
+  /* Ecosystem dots in the toolkit */
+  --color-eco-react: #a9b4f5;
+  --color-eco-angular: #f08a6c;
+  --color-eco-vue: #a8cfa0;
+
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
