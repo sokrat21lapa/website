@@ -9,7 +9,7 @@ export function Work() {
       id="work"
       index="01"
       label="Selected work"
-      title={<>Products I&apos;ve helped <span className="accent-serif">ship</span></>}
+      title={<>Products I&apos;ve <span className="accent-serif">shipped</span></>}
       aside="Trading platforms, real estate, healthcare and events: different domains, the same care for speed and detail."
     >
       <article className="card grid overflow-hidden rounded-3xl md:grid-cols-2">
