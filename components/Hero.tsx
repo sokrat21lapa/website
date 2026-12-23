@@ -8,13 +8,18 @@ export function Hero() {
         {site.role} · {site.location.replace(" · ", " / ")}
       </p>
       <h1 className="max-w-5xl text-5xl leading-[1.02] tracking-[-0.035em] md:text-[88px]">
-        Interfaces that stay fast, <span className="accent-serif text-accent">clear and calm</span> as products grow.
+        Products that stay fast, <span className="accent-serif text-accent">clear and calm</span> as products grow.
       </h1>
       <div className="mt-12 flex flex-wrap items-end justify-between gap-12">
-        <p className="max-w-xl text-lg text-muted md:text-[19px]">
-          I&apos;m Sokrat, a front-end engineer with 7+ years of building web and mobile products in React, Next.js,
-          Angular, Vue and React Native, for enterprise teams and fast-moving startups alike.
-        </p>
+        <div className="max-w-xl space-y-4 text-lg text-muted md:text-[19px]">
+          <p className="text-fg">
+            I&apos;m Sokrat, a software engineer who turns complex problems into web and mobile apps that feel simple.
+          </p>
+          <p>
+            For 7+ years I&apos;ve built trading platforms, property search and healthcare apps for enterprise teams and
+            startups, working across React, Next.js, Angular, Vue and React Native.
+          </p>
+        </div>
         <div className="flex flex-wrap gap-3 text-[15px] font-medium">
           <a href="#work" className="rounded-full bg-fg px-6 py-3.5 text-bg hover:bg-accent">See selected work</a>
           <a href={site.cv} download="Sokrat-Lapa-CV.pdf" className="rounded-full border border-line-strong px-6 py-3.5 hover:border-fg">Download CV</a>

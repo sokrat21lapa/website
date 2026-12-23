@@ -9,7 +9,7 @@ import digidoc from "@/public/digidoc.png";
 
 export const site = {
   name: "Sokrat Lapa",
-  role: "Senior Front-End Engineer",
+  role: "Senior Software Engineer",
   location: "Albania · Greece",
   email: "lapa.sokrat@hotmail.com",
   phone: "+355 67 58 85 088",
@@ -19,7 +19,7 @@ export const site = {
   cv: "/sokrat-lapa-cv.pdf",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
-    "Senior Front-End Engineer with 7+ years building fast, scalable web and mobile products in React, Next.js, Angular, Vue and React Native.",
+    "Senior Software Engineer with 7+ years building fast, scalable web and mobile products in React, Next.js, Angular, Vue and React Native.",
 };
 
 export const stats = [
@@ -73,7 +73,7 @@ export const principles = [
 export const jobs = [
   {
     company: "OneSoft (ZettaOnline)",
-    role: "Senior Front-End Engineer",
+    role: "Senior Software Engineer",
     dates: "Dec 2023 — Present",
     points: [
       "Architected a monorepo with shared overlays, unifying multiple platforms and cutting development time by 30%.",
@@ -84,7 +84,7 @@ export const jobs = [
   },
   {
     company: "better.",
-    role: "Front-End Engineer",
+    role: "Software Engineer",
     dates: "Oct 2019 — Nov 2023",
     points: [
       "Delivered an internal loan management system for Intesa Sanpaolo Bank in Angular.",
